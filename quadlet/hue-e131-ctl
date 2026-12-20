@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+set -eu
+
+SCRIPT_DIR="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+REPO_DIR="$(dirname -- "$SCRIPT_DIR")"
+IMAGE="${HUE_E131_IMAGE:-ghcr.io/nkaminski/hue-e131-bridge:0.1.2}"
+DATA_DIR="${HUE_E131_DATA_DIR:-$HOME/.config/hue-e131-bridge}"
+UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/containers/systemd"
+
+run_container() {
+    mkdir -p "$DATA_DIR"
+    exec podman run --rm -it --network=host -v "$DATA_DIR:/data:rw,Z" "$IMAGE" "$@"
+}
+
+cmd="${1:-help}"
+[ "$#" -gt 0 ] && shift
+
+case "$cmd" in
+    build)      exec podman build -t "$IMAGE" "$REPO_DIR" ;;
+    pair)       run_container pair "$@" ;;
+    list-areas) run_container --list-areas "$@" ;;
+    test)       run_container --protocol test "$@" ;;
+    install)
+        mkdir -p "$DATA_DIR" "$UNIT_DIR"
+        cp "$SCRIPT_DIR/hue-e131-bridge.container" "$UNIT_DIR/"
+        systemctl --user daemon-reload
+        exec systemctl --user restart hue-e131-bridge
+        ;;
+    logs)       exec journalctl --user -u hue-e131-bridge -f ;;
+    run)        run_container "$@" ;;
+    *)
+        echo "Usage: $0 {build|pair|list-areas|test|install|logs|run [args...]}" >&2
+        exit 1
+        ;;
+esac

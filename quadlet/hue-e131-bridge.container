@@ -1,0 +1,28 @@
+[Unit]
+Description=ANSI E1.31 (sACN) & DDP to Philips Hue Entertainment Bridge
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Image=ghcr.io/nkaminski/hue-e131-bridge:0.1.2
+ContainerName=hue-e131-bridge
+# Host networking is required for DDP (UDP 4048), E1.31 UDP multicast
+# (239.255.0.x:5568), Hue DTLS (UDP 2100), and Hue mDNS (224.0.0.251:5353).
+Network=host
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid,size=128m
+DropCapability=ALL
+NoNewPrivileges=true
+PodmanArgs=--memory=512m --pids-limit=128
+Volume=%h/.config/hue-e131-bridge:/data:rw,Z
+Environment=HUE_E131_DATA_DIR=/data
+# Settings are loaded from %h/.config/hue-e131-bridge/config.yaml if present.
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=120
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target
