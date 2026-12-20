@@ -115,7 +115,7 @@ Configure the service via `~/.config/hue-e131-bridge/config.yaml` and run `syste
 
 ## Performance & Latency
 
-Wire-to-wire latency measured on a live rootless Podman (`Network=host`, `linux/amd64`, Python `3.14.11`, Fedora 43, Intel Xeon D-1736NT @ 2.70 GHz) instance using nanosecond `tcpdump` packet timestamps from DDP ingress (UDP `4048`) to Hue Entertainment DTLS 1.2 (`PSK-AES128-GCM-SHA256`) egress (UDP `2100`, 7 RGB channels, `n = 418` dispatched frames over 25 s, excluding periodic `9.5 s` DTLS keepalives):
+Wire-to-wire latency measured on a live rootless Podman (`Network=host`, `linux/amd64`, Python `3.14.11`, Fedora 43, Intel Xeon D-1736NT @ 2.70 GHz) instance using nanosecond `tcpdump` packet timestamps from DDP ingress (UDP `4048`) to Hue Entertainment DTLS 1.2 (`PSK-AES128-GCM-SHA256`) egress (UDP `2100`, 7 RGB channels):
 
 | Metric | Wire-to-Wire Latency |
 | :--- | :--- |
