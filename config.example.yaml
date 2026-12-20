@@ -1,0 +1,36 @@
+# Example configuration for hue-e131-bridge.
+# Copy to your data directory as config.yaml (default: ./data/config.yaml,
+# or ~/.config/hue-e131-bridge/config.yaml when running under Podman Quadlet).
+# All fields are optional; omitted keys fall back to the defaults shown below.
+
+# Hue Bridge IP address (optional if bridge.json already exists or mDNS works)
+bridge_ip: 192.0.2.10
+
+# Entertainment Area selection (area_id takes precedence over area_name; omit for first area)
+# area_id: 00000000-0000-0000-0000-000000000000
+area_name: Media Room
+
+# Input protocol: e131, ddp, or test
+protocol: e131
+
+# E1.31 (sACN) universe (used when protocol is e131)
+universe: 1
+
+# DDP UDP port (used when protocol is ddp)
+ddp_port: 4048
+
+# Starting 1-based channel for the first 3-channel RGB Hue fixture
+start_channel: 1
+
+# Desk-enable control channel:
+#   1..512 (or 1..16384 for DDP): enable when channel >= control_threshold
+#   -1: auto-enable when any fixture channel is non-zero; release after timeout of all-zero
+#   0 or null: disable switch (active whenever frames are received)
+control_channel: 512
+control_threshold: 128
+
+# Maximum Hue Bridge update rate in Hz (1.0 - 36.0; 25.0 matches native 40 ms Zigbee tick)
+fps: 25.0
+
+# Seconds of input inactivity before releasing lights back to household control
+timeout: 2.0

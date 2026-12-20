@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75.2.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hue-e131-bridge"
+version = "0.1.2"
+authors = [
+    {name = "Nash Kaminski"}
+]
+description = "Low-latency ANSI E1.31 (sACN) and DDP to Philips Hue Entertainment bridge"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Topic :: Home Automation",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: System :: Networking",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "hue-entertainment-pykit>=0.9.4",
+    "PyYAML>=6.0, <7",
+    "requests>=2.32.5, <3",
+    "sacn>=1.9.0, <2",
+    "urllib3>=2.0.0, <3",
+]
+keywords = ["philips", "hue", "entertainment", "e131", "sacn", "ddp", "dmx", "wled", "lighting"]
+
+[project.urls]
+Homepage = "https://github.com/nkaminski/hue-e131-bridge"
+Repository = "https://github.com/nkaminski/hue-e131-bridge"
+Issues = "https://github.com/nkaminski/hue-e131-bridge/issues"
+
+[project.optional-dependencies]
+dev = [
+    "flake8>=7, <8",
+    "pylint>=4, <5",
+]
+
+[project.scripts]
+hue-e131-bridge = "hue_e131_bridge.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
