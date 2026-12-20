@@ -126,8 +126,6 @@ Wire-to-wire latency measured on a live rootless Podman (`Network=host`, `linux/
 | p99 | `0.264 ms` (`264 µs`) |
 | Max | `0.388 ms` (`388 µs`) |
 
-Software bridge overhead stays under `0.4 ms` (<1% of the Hue Bridge's native `40 ms` / `25 Hz` Zigbee broadcast tick; Hue bulb firmware adds ~`50–70 ms` of optical smoothing).
-
 ---
 
 ## Upstream References
