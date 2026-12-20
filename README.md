@@ -22,16 +22,16 @@ A low-latency **ANSI E1.31 (sACN)** and **DDP (Distributed Display Protocol)** t
 - Python `3.10+` (or Podman/Quadlet for container deployment)
 - Philips Hue Bridge v2 with an **Entertainment Area** configured in the Philips Hue app
 
-Install the required [`hue-entertainment-pykit` fork](https://github.com/nkaminski/hue-entertainment-pykit/tree/feat/pyopenssl-dtls) (for Python 3.13/3.14 `pyOpenSSL` DTLS 1.2 + `PSK-AES128-GCM-SHA256` and multi-channel `set_input()` support) together with this package:
+`pyproject.toml` installs the required [`hue-entertainment-pykit` fork](https://github.com/nkaminski/hue-entertainment-pykit/tree/feat/pyopenssl-dtls) (for Python 3.13/3.14 `pyOpenSSL` DTLS 1.2 + `PSK-AES128-GCM-SHA256` and multi-channel `set_input()` support) automatically:
 
 ```bash
-pip install "https://github.com/nkaminski/hue-entertainment-pykit/archive/091aadbeaf364edbcfad1e240135967e13df6afc.tar.gz" .
+pip install .
 ```
 
 For editable/development installation with linting tools:
 
 ```bash
-pip install "https://github.com/nkaminski/hue-entertainment-pykit/archive/091aadbeaf364edbcfad1e240135967e13df6afc.tar.gz" -e ".[dev]"
+pip install -e ".[dev]"
 ```
 
 ---
