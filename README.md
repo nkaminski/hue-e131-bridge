@@ -115,7 +115,7 @@ Configure the service via `~/.config/hue-e131-bridge/config.yaml` and run `syste
 
 ## Performance & Latency
 
-Wire-to-wire latency measured on a live rootless Podman (`Network=host`, Fedora 43, Intel Xeon D-1736NT @ 2.70 GHz) instance using nanosecond `tcpdump` packet timestamps from DDP ingress (UDP `4048`) to Hue Entertainment DTLS 1.2 (`PSK-AES128-GCM-SHA256`) egress (UDP `2100`, 7 RGB channels, `n = 418` dispatched frames over 25 s, excluding periodic `9.5 s` DTLS keepalives):
+Wire-to-wire latency measured on a live rootless Podman (`Network=host`, `linux/amd64`, Python `3.14.11`, Fedora 43, Intel Xeon D-1736NT @ 2.70 GHz) instance using nanosecond `tcpdump` packet timestamps from DDP ingress (UDP `4048`) to Hue Entertainment DTLS 1.2 (`PSK-AES128-GCM-SHA256`) egress (UDP `2100`, 7 RGB channels, `n = 418` dispatched frames over 25 s, excluding periodic `9.5 s` DTLS keepalives):
 
 | Metric | Wire-to-Wire Latency |
 | :--- | :--- |
@@ -127,30 +127,6 @@ Wire-to-wire latency measured on a live rootless Podman (`Network=host`, Fedora 
 | Max | `0.388 ms` (`388 µs`) |
 
 Software bridge overhead stays under `0.4 ms` (<1% of the Hue Bridge's native `40 ms` / `25 Hz` Zigbee broadcast tick; Hue bulb firmware adds ~`50–70 ms` of optical smoothing).
-
----
-
-## Python API Usage
-
-```python
-from hue_entertainment_pykit import Discovery, Entertainment, Streaming
-from hue_e131_bridge import BridgeConfig, E131HueBridge, configure_data_dir
-
-configure_data_dir("~/.config/hue-e131-bridge")
-
-bridge = next(iter(Discovery().discover_bridges().values()))
-entertainment = Entertainment(bridge)
-config = next(iter(entertainment.get_entertainment_configs().values()))
-streaming = Streaming(bridge, config, entertainment.get_ent_conf_repo())
-
-e131_bridge = E131HueBridge(
-    streaming=streaming,
-    entertainment_config=config,
-    settings=BridgeConfig(protocol="e131", universe=1, start_channel=1, control_channel=512),
-)
-print(e131_bridge.format_patch_table())
-e131_bridge.start()
-```
 
 ---
 
